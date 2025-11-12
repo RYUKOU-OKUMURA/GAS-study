@@ -396,6 +396,135 @@ array - 配列
 object - オブジェクト
 ```
 
+## AI・生成AI関連用語
+
+### AI（人工知能）
+Artificial Intelligenceの略。人間のような知的な処理をコンピュータで実現する技術。
+
+### 生成AI
+テキスト、画像、音声などを自動生成できるAI。ChatGPTやGeminiなどが代表例。
+
+### Gemini（ジェミナイ）
+Googleが開発した生成AI。Workspace Flowsやその他のGoogle製品に統合されています。
+```javascript
+// GASからGemini APIを使う例（将来的に）
+const response = GeminiApp.generate("メールを要約して");
+```
+
+### プロンプト（Prompt）
+AIに対する指示文。プロンプトの質が結果の質を決めます。
+```
+良いプロンプト例：
+「以下のメール内容を3行で要約してください。
+重要なポイントを箇条書きで含めてください。」
+
+悪いプロンプト例：
+「要約して」
+```
+
+### プロンプトエンジニアリング
+AIに適切な指示を出して、望ましい結果を得るための技術・スキル。
+
+### Gems（ジェムズ）
+Geminiアプリで作成できる、特定の役割を持つカスタムAIアシスタント。
+- 例: 「経理アシスタント」「顧客対応ボット」など
+
+### コンテキスト（Context）
+AIが処理する際に参照する文脈情報。適切なコンテキストを与えると精度が向上します。
+
+### ハルシネーション（Hallucination）
+AIが事実に基づかない情報を生成してしまう現象。「幻覚」とも呼ばれます。
+
+### トークン（Token）
+AIが処理するテキストの単位。料金や制限の基準になります。
+
+### ファインチューニング（Fine-tuning）
+特定の用途に合わせてAIモデルを追加学習させること。
+
+### RAG（Retrieval-Augmented Generation）
+関連情報を検索してからAIに生成させる手法。より正確な回答が得られます。
+
+### LLM（Large Language Model）
+大規模言語モデル。大量のテキストデータで学習されたAI。
+
+## Workspace Flows関連用語
+
+### Workspace Flows
+Googleが提供する次世代の自動化ツール。AIとノーコードを組み合わせています。
+
+### フロー（Flow）
+一連の自動化プロセス全体。複数のステップで構成されます。
+
+### ステップ（Step）
+フロー内の1つの処理単位。
+```
+例：
+[トリガー] → [AIで判定] → [スプレッドシートに記録] → [通知]
+```
+
+### トリガーステップ
+フローを開始するきっかけとなるステップ。
+- メール受信時
+- ファイル追加時
+- 時間指定
+
+### アクションステップ
+実際の処理を行うステップ。
+- データを記録
+- メールを送信
+- ファイルを移動
+
+### カスタムステップ
+GASで作成した独自の処理ステップ。Flowsに組み込めます。
+
+### イベント駆動
+イベント（メール受信、ファイル追加など）をトリガーに処理を自動実行する方式。
+
+### ノーコード（No-code）
+プログラミングコードを書かずに、ビジュアル操作でアプリケーションを作成する方法。
+
+### ローコード（Low-code）
+最小限のコードで開発できる手法。GASとFlowsの組み合わせがこれに該当します。
+
+## 最新GAS機能用語
+
+### Card Service
+GAS内でインタラクティブなカードUIを作成するためのサービス。Workspace Flowsのカスタムステップでも使用。
+```javascript
+CardService.newCardBuilder()
+  .setHeader(CardService.newCardHeader().setTitle('設定'))
+  .build();
+```
+
+### Webhook（ウェブフック）
+イベント発生時に指定したURLにデータを送信する仕組み。Workspace FlowsとGASの連携に使用。
+```javascript
+// GAS側でWebhookを受け取る
+function doPost(e) {
+  const data = JSON.parse(e.postData.contents);
+  // 処理
+}
+```
+
+### doPost
+HTTPのPOSTリクエストを受け取るGASの特別な関数。Webhook受信に使用。
+
+### doGet
+HTTPのGETリクエストを受け取るGASの特別な関数。Webアプリ作成に使用。
+
+### ContentService
+GASでHTTPレスポンスを返すためのサービス。
+```javascript
+ContentService.createTextOutput(JSON.stringify(data))
+  .setMimeType(ContentService.MimeType.JSON);
+```
+
+### Apps Script API
+外部からGASの関数を実行できるAPI。高度な連携に使用。
+
+### Clasp
+GASプロジェクトをコマンドラインから管理するツール。バージョン管理が可能。
+
 ## 困ったときの用語
 
 ### Stack Overflow
@@ -413,7 +542,18 @@ object - オブジェクト
 ### エラーメッセージ
 エラーの内容を説明するメッセージ。よく読むことが大切。
 
+### ChatGPT / Claude / Gemini
+AIアシスタント。コードの説明や問題解決の相談ができます。
+**注意**: AIの回答は必ず検証しましょう。
+
 ---
+
+**2025年版 更新内容**
+- AI・生成AI関連用語を大幅追加
+- Workspace Flows関連用語を新規追加
+- 最新のGAS機能用語を追加
+- 実践的な使用例を含めた解説
 
 分からない用語があれば、このページで確認しましょう！
 新しい用語に出会ったら、意味を調べて理解することが大切です。
+AI時代の自動化では、プロンプトエンジニアリングなど新しいスキルも重要です。
